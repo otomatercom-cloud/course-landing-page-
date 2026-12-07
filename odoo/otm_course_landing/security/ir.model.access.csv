@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_course_page_user,otm.course.page user,model_otm_course_page,group_course_user,1,1,1,0
+access_course_page_mgr,otm.course.page manager,model_otm_course_page,group_course_manager,1,1,1,1
+access_course_item_user,otm.course.item user,model_otm_course_item,group_course_user,1,1,1,1
+access_course_syllabus_user,otm.course.syllabus user,model_otm_course_syllabus,group_course_user,1,1,1,1
+access_course_faq_user,otm.course.faq user,model_otm_course_faq,group_course_user,1,1,1,1
+access_course_lead_user,otm.course.lead user,model_otm_course_lead,group_course_user,1,1,0,0
+access_course_lead_mgr,otm.course.lead manager,model_otm_course_lead,group_course_manager,1,1,1,1

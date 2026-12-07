@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_course_lead_list" model="ir.ui.view">
+        <field name="name">otm.course.lead.list</field>
+        <field name="model">otm.course.lead</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="create_date"/>
+                <field name="page_id"/>
+                <field name="name"/>
+                <field name="phone"/>
+                <field name="place"/>
+                <field name="state"/>
+                <field name="synced"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_course_lead_form" model="ir.ui.view">
+        <field name="name">otm.course.lead.form</field>
+        <field name="model">otm.course.lead</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <group name="grp_lead">
+                        <group name="grp_contact">
+                            <field name="page_id"/>
+                            <field name="name"/>
+                            <field name="phone"/>
+                            <field name="email"/>
+                            <field name="place"/>
+                            <field name="qualification"/>
+                        </group>
+                        <group name="grp_meta">
+                            <field name="source_ip"/>
+                            <field name="utm_source"/>
+                            <field name="utm_medium"/>
+                            <field name="utm_campaign"/>
+                            <field name="synced"/>
+                            <field name="sync_note"/>
+                        </group>
+                    </group>
+                    <field name="message" placeholder="Message"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_course_lead_search" model="ir.ui.view">
+        <field name="name">otm.course.lead.search</field>
+        <field name="model">otm.course.lead</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="phone"/>
+                <field name="page_id"/>
+                <filter name="flt_new" string="New" domain="[('state', '=', 'new')]"/>
+                <separator/>
+                <group>
+                    <filter name="grp_page" string="Landing Page" context="{'group_by': 'page_id'}"/>
+                    <filter name="grp_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_course_lead" model="ir.actions.act_window">
+        <field name="name">Landing Leads</field>
+        <field name="res_model">otm.course.lead</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

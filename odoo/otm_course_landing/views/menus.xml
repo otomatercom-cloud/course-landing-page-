@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_course_root" name="Course Landing" sequence="60"
+
+              groups="otm_course_landing.group_course_user"/>
+    <menuitem id="menu_course_pages" name="Landing Pages" parent="menu_course_root"
+              action="action_course_page" sequence="10"/>
+    <menuitem id="menu_course_leads" name="Leads" parent="menu_course_root"
+              action="action_course_lead" sequence="20"/>
+</odoo>
